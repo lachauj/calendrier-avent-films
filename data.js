@@ -18,6 +18,7 @@
  */
 window.CALENDAR = {
   year: 2026,
+  recipient: "Petit shat", // affiché « Pour … » sous le titre ; vide pour le masquer
   dedication: "Fait avec ❤️ rien que pour toi",
   films: [
     {

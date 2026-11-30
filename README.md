@@ -8,7 +8,7 @@ Site statique (HTML, CSS, JavaScript, aucune dépendance), hébergé avec GitHub
 
 ## Modifier le contenu
 
-Tout se passe dans [`data.js`](data.js) : l’année, le petit mot du bas de page (`dedication`)
+Tout se passe dans [`data.js`](data.js) : l’année, le nom de la personne (`recipient`, affiché « Pour … » sous le titre), le petit mot du bas de page (`dedication`)
 et la liste des films. Pour remplacer un film, il suffit de changer son bloc (titre, année,
 réalisateur, durée, synopsis…). Le site se met à jour tout seul quelques minutes après un push
 sur `main`.

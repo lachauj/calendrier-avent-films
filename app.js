@@ -273,6 +273,12 @@
     p.hidden = false;
   }
 
+  if (CAL.recipient) {
+    const p = $("recipient");
+    p.replaceChildren("Pour ", el("strong", { text: CAL.recipient }));
+    p.hidden = false;
+  }
+
   /* ---------- Neige ---------- */
 
   function startSnow() {
