@@ -218,18 +218,18 @@ window.CALENDAR = {
     },
     {
       day: 14,
-      title: "Madame Doubtfire",
-      year: 1993,
-      director: "Chris Columbus",
-      genre: "Comédie familiale",
-      minutes: 125,
-      emoji: "👵",
-      hue: 300,
-      mood: "Fou rire",
+      title: "La La Land",
+      year: 2016,
+      director: "Damien Chazelle",
+      genre: "Comédie musicale · Romance",
+      minutes: 128,
+      emoji: "🎹",
+      hue: 265,
+      mood: "Romantique & coloré",
       synopsis:
-        "Pour continuer à voir ses enfants après son divorce, un père de famille se déguise en gouvernante anglaise de soixante ans et se fait engager par son ex-femme.",
+        "À Los Angeles, Mia, aspirante actrice qui enchaîne les castings, et Sebastian, pianiste de jazz qui rêve d’ouvrir son propre club, se rencontrent et tombent amoureux. Mais leurs rêves vont mettre leur histoire à l’épreuve.",
       why:
-        "Robin Williams en roue libre dans l’une des comédies les plus aimées des années 90, de celles qui font rire aux éclats puis attendrissent. Une valeur sûre pour une soirée de bonne humeur.",
+        "Six Oscars, dont celui de la meilleure actrice pour Emma Stone, et des chansons qui restent en tête (« City of Stars »). Une comédie musicale moderne, colorée et romantique, avec Ryan Gosling et Emma Stone au sommet de leur charme, et un petit goût doux-amer.",
     },
     {
       day: 15,
