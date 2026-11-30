@@ -182,7 +182,7 @@
     // apostrophes droites dans les recherches : les moteurs s'y retrouvent mieux
     const plain = (text) => text.replace(/’/g, "'");
     const query = encodeURIComponent(plain(film.search || `${film.title} ${film.year}`));
-    $("film-watch").href = `https://www.justwatch.com/fr/rechercher?q=${query}`;
+    $("film-watch").href = `https://www.justwatch.com/fr/recherche?q=${query}`;
     $("film-trailer").href = `https://www.youtube.com/results?search_query=${encodeURIComponent(
       plain(`${film.title} ${film.year} bande-annonce VF`)
     )}`;
