@@ -30,6 +30,21 @@ python3 -m http.server 8000
 # puis http://localhost:8000
 ```
 
+## Musique
+
+Le bouton 🎵 en bas à droite lance « Jingle Bells » (James Lord Pierpont, 1857, domaine public)
+jouée par un petit synthé de boîte à musique. Les navigateurs interdisent le son tant que la
+personne n'a pas touché la page : la musique démarre donc au premier toucher, et le bouton la
+coupe (le choix est mémorisé).
+
+Le fichier `noel.wav` est généré par [`make-music.py`](make-music.py), sans aucune dépendance :
+
+```bash
+python3 make-music.py
+```
+
+Pour une autre musique, remplacer `noel.wav` (même nom) par un fichier dont on a les droits.
+
 ## Notes
 
 - La progression (cases ouvertes, films vus) est enregistrée dans le navigateur de la personne

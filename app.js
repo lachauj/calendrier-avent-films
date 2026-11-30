@@ -330,6 +330,83 @@
     frame();
   }
 
+  /* ---------- Musique de Noël ----------
+   * Les navigateurs interdisent le son sans geste de l'utilisateur : la musique
+   * démarre donc au premier toucher, et le bouton la coupe (choix mémorisé). */
+
+  const audio = $("music");
+  const musicBtn = $("music-toggle");
+  const MUSIC_KEY = "avent-films-musique";
+
+  function readMusicPref() {
+    try {
+      return localStorage.getItem(MUSIC_KEY);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveMusicPref(value) {
+    try {
+      localStorage.setItem(MUSIC_KEY, value);
+    } catch (_) {
+      /* ignoré */
+    }
+  }
+
+  function renderMusic() {
+    const on = !audio.paused;
+    musicBtn.classList.toggle("is-on", on);
+    musicBtn.setAttribute("aria-pressed", String(on));
+    musicBtn.setAttribute("aria-label", on ? "Couper la musique de Noël" : "Mettre la musique de Noël");
+    $("music-icon").textContent = on ? "🎵" : "🔇";
+  }
+
+  function playMusic() {
+    const attempt = audio.play();
+    if (attempt && attempt.catch) attempt.catch(() => {}); // refusé sans geste : on attendra
+  }
+
+  audio.addEventListener("play", renderMusic);
+  audio.addEventListener("pause", renderMusic);
+
+  musicBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      saveMusicPref("on");
+      playMusic();
+    } else {
+      saveMusicPref("off");
+      audio.pause();
+    }
+  });
+
+  // la musique s'arrête quand on quitte l'onglet et reprend au retour
+  let resumeOnShow = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      resumeOnShow = !audio.paused;
+      audio.pause();
+    } else if (resumeOnShow) {
+      resumeOnShow = false;
+      playMusic();
+    }
+  });
+
+  if (readMusicPref() !== "off") {
+    const onFirstGesture = (event) => {
+      if (musicBtn.contains(event.target)) return; // le bouton gère son propre clic
+      if (readMusicPref() !== "off" && audio.paused) playMusic();
+    };
+    const stopWaiting = () => {
+      window.removeEventListener("pointerdown", onFirstGesture, true);
+      window.removeEventListener("keydown", onFirstGesture, true);
+    };
+    window.addEventListener("pointerdown", onFirstGesture, true);
+    window.addEventListener("keydown", onFirstGesture, true);
+    audio.addEventListener("play", stopWaiting, { once: true });
+    playMusic(); // marche seulement si le navigateur l'autorise déjà
+  }
+
   /* ---------- Décor : guirlande, étoiles, forêt ---------- */
 
   const SVG_NS = "http://www.w3.org/2000/svg";

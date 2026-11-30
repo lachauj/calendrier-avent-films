@@ -842,6 +842,48 @@ dialog::backdrop {
   margin-top: 26px;
 }
 
+/* ---------- Bouton musique ---------- */
+
+.music {
+  position: fixed;
+  right: calc(14px + env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 9;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid rgba(240, 195, 106, 0.55);
+  border-radius: 99px;
+  background: rgba(10, 19, 34, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music:hover {
+  background: rgba(60, 48, 20, 0.85);
+}
+
+.music:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.music.is-on {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 18px rgba(240, 195, 106, 0.35);
+}
+
+.music.is-on .music-icon {
+  animation: floaty 1.6s ease-in-out infinite;
+}
+
 /* ---------- Pied de page ---------- */
 
 .foot {
@@ -869,7 +911,7 @@ dialog::backdrop {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(24px + env(safe-area-inset-bottom));
+  bottom: calc(76px + env(safe-area-inset-bottom));
   z-index: 10;
   max-width: calc(100% - 32px);
   padding: 12px 18px;

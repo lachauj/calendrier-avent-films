@@ -64,6 +64,18 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+    <button
+      class="music"
+      id="music-toggle"
+      type="button"
+      aria-pressed="false"
+      aria-label="Mettre la musique de Noël"
+    >
+      <span class="music-icon" id="music-icon" aria-hidden="true">🔇</span>
+      <span>Musique</span>
+    </button>
+    <audio id="music" src="noel.wav" loop preload="none"></audio>
+
     <dialog id="film" aria-labelledby="film-title">
       <div class="card">
         <div class="card-hero" id="film-hero">
