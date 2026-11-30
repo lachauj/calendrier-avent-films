@@ -308,18 +308,18 @@ window.CALENDAR = {
     },
     {
       day: 20,
-      title: "Forrest Gump",
-      year: 1994,
-      director: "Robert Zemeckis",
-      genre: "Comédie dramatique",
-      minutes: 142,
-      emoji: "🍫",
-      hue: 18,
-      mood: "Émouvant",
+      title: "8 Mile",
+      year: 2002,
+      director: "Curtis Hanson",
+      genre: "Drame musical",
+      minutes: 110,
+      emoji: "🎤",
+      hue: 130,
+      mood: "Énergique",
       synopsis:
-        "Forrest, un homme simple d’esprit mais au cœur immense, traverse trente ans d’histoire américaine au gré de rencontres improbables, avec une seule femme en tête : son amie d’enfance, Jenny.",
+        "Detroit, 1995. Jimmy « Rabbit » Smith vit dans une caravane avec sa mère, travaille à l’usine et rêve de devenir rappeur. Mais sur scène, face aux meilleurs MC de la ville, il se fige.",
       why:
-        "Six Oscars dont meilleur film, et un Tom Hanks inoubliable. Un film qui fait rire, qui fait pleurer, et dont tu connais déjà sûrement la réplique sur la boîte de chocolats.",
+        "Eminem y joue un rôle très proche de sa propre histoire, et la chanson « Lose Yourself » est la première chanson de rap à avoir remporté l’Oscar de la meilleure chanson originale. Un film sur la persévérance, avec des « battles » qui donnent des frissons. Attention, le langage est cru.",
     },
     {
       day: 21,
