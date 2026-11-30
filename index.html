@@ -9,7 +9,7 @@
       content="24 films incontournables, un par jour jusqu’à Noël. Ouvre la case du jour !"
     />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#0b1626" />
+    <meta name="theme-color" content="#0a1426" />
     <meta property="og:title" content="Calendrier de l’avent du cinéma" />
     <meta property="og:description" content="24 films incontournables, un par jour jusqu’à Noël." />
     <meta property="og:type" content="website" />
@@ -17,13 +17,22 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
     <canvas id="snow" aria-hidden="true"></canvas>
+    <svg class="garland" id="garland" aria-hidden="true"></svg>
 
     <header class="hero">
-      <p class="eyebrow">Calendrier de l’avent</p>
+      <p class="eyebrow"><span>Calendrier de l’avent</span></p>
       <h1>24 films <em>à ne pas rater</em></h1>
       <p class="lead">
         Un film par jour jusqu’à Noël. Ouvre la case du jour, installe-toi sous un plaid,
@@ -48,7 +57,8 @@
     </main>
 
     <footer class="foot">
-      <p id="dedication" hidden></p>
+      <p class="dedication" id="dedication" hidden></p>
+      <svg class="forest" id="forest" aria-hidden="true"></svg>
     </footer>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -56,18 +66,25 @@
     <dialog id="film" aria-labelledby="film-title">
       <div class="card">
         <div class="card-hero" id="film-hero">
-          <span class="big-day" id="film-bigday" aria-hidden="true"></span>
+          <div class="hero-deco" aria-hidden="true">
+            <span class="big-day" id="film-bigday"></span>
+          </div>
           <button class="close" id="film-close" type="button" aria-label="Fermer">×</button>
-          <p class="day-tag" id="film-day"></p>
-          <h2 id="film-title"></h2>
-          <p class="meta" id="film-meta"></p>
-          <p class="mood"><span id="film-emoji" aria-hidden="true"></span> <span id="film-mood"></span></p>
+          <div class="hero-row">
+            <span class="badge" id="film-badge" aria-hidden="true"></span>
+            <div class="hero-text">
+              <p class="day-tag" id="film-day"></p>
+              <h2 id="film-title"></h2>
+              <p class="meta" id="film-meta"></p>
+            </div>
+          </div>
+          <p class="mood" id="film-mood"></p>
         </div>
         <div class="card-body">
           <h3>L’histoire</h3>
           <p id="film-synopsis"></p>
           <h3>Pourquoi c’est incontournable</h3>
-          <p id="film-why"></p>
+          <p class="why" id="film-why"></p>
           <div class="actions">
             <a class="btn" id="film-watch" target="_blank" rel="noopener noreferrer">Où le regarder</a>
             <a class="btn" id="film-trailer" target="_blank" rel="noopener noreferrer">Bande-annonce</a>

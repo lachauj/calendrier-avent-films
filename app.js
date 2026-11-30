@@ -3,7 +3,8 @@
 
   const CAL = window.CALENDAR;
   const FILMS = CAL.films.slice().sort((a, b) => a.day - b.day);
-  const TONES = [0, 1, 2, 1, 0, 2, 2, 0, 1, 0, 2, 1, 1, 2, 0, 2, 1, 0, 0, 1, 2, 1, 0, 2];
+  // 5 teintes réparties pour que deux portes voisines (en 4 ou 6 colonnes) diffèrent toujours
+  const toneOf = (i) => (2 * i + Math.floor(i / 4)) % 5;
 
   const $ = (id) => document.getElementById(id);
 
@@ -120,11 +121,12 @@
     FILMS.forEach((film, i) => {
       const door = el(
         "button",
-        { class: "door", type: "button", "data-tone": String(TONES[i % TONES.length]) },
+        { class: "door", type: "button", "data-tone": String(toneOf(i)) },
         el(
           "span",
-          { class: "door-back", "aria-hidden": "true" },
-          el("span", { class: "emoji", text: film.emoji }),
+          { class: "door-back", "aria-hidden": "true", style: `--h:${film.hue}` },
+          el("span", { class: "poster-emoji", text: film.emoji }),
+          el("span", { class: "poster-title", text: film.title }),
           el("span", { class: "tick", text: "✓" })
         ),
         el(
@@ -172,7 +174,7 @@
       film.genre,
       formatRuntime(film.minutes),
     ].join(" · ");
-    $("film-emoji").textContent = film.emoji;
+    $("film-badge").textContent = film.emoji;
     $("film-mood").textContent = film.mood;
     $("film-synopsis").textContent = film.synopsis;
     $("film-why").textContent = film.why;
@@ -320,10 +322,114 @@
     frame();
   }
 
+  /* ---------- Décor : guirlande, étoiles, forêt ---------- */
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function svgEl(tag, attrs = {}) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+    return node;
+  }
+
+  // pseudo-aléatoire stable (même décor à chaque chargement)
+  const rand = (i, k, seed = 0) => {
+    const x = Math.sin((i + 1) * 12.9898 + k * 78.233 + seed * 37.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+
+  function drawGarland() {
+    const svg = $("garland");
+    const w = Math.max(320, window.innerWidth);
+    const swags = Math.max(6, Math.round(w / 64));
+    const step = w / swags;
+    const colors = ["#ff6b6b", "#ffd166", "#5eead4", "#7cc4ff", "#f9a8d4"];
+
+    svg.setAttribute("viewBox", `0 0 ${w} 58`);
+    svg.replaceChildren();
+
+    let d = "M0 4";
+    for (let i = 0; i < swags; i++) d += ` Q${i * step + step / 2} 30 ${(i + 1) * step} 4`;
+    svg.append(svgEl("path", { d, fill: "none", stroke: "#05080f", "stroke-width": 2 }));
+
+    for (let i = 0; i < swags; i++) {
+      const x = i * step + step / 2;
+      const y = 17; // milieu de la courbe : (4 + 2 × 30 + 4) / 4
+      const bulb = svgEl("g", {
+        class: "bulb",
+        style: `--c:${colors[i % colors.length]};--d:${((i * 0.37) % 2.4).toFixed(2)}s`,
+      });
+      bulb.append(
+        svgEl("rect", { x: x - 2.5, y: y - 1, width: 5, height: 5, rx: 1, fill: "#05080f" }),
+        svgEl("ellipse", { cx: x, cy: y + 9, rx: 5, ry: 7 })
+      );
+      svg.append(bulb);
+    }
+  }
+
+  function drawStars() {
+    const box = $("stars");
+    for (let i = 0; i < 70; i++) {
+      const star = document.createElement("span");
+      const size = 1 + rand(i, 3) * 1.8;
+      star.style.left = `${rand(i, 1) * 100}%`;
+      star.style.top = `${rand(i, 2) * 78}%`;
+      star.style.width = star.style.height = `${size.toFixed(1)}px`;
+      star.style.animationDelay = `${(rand(i, 4) * 4).toFixed(2)}s`;
+      star.style.animationDuration = `${(2.5 + rand(i, 5) * 3).toFixed(2)}s`;
+      box.append(star);
+    }
+  }
+
+  function drawForest() {
+    const W = 1200;
+    const H = 150;
+    const svg = $("forest");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("preserveAspectRatio", "xMidYMax slice");
+
+    // un sapin = une silhouette à trois étages (moitié droite, puis miroir)
+    const half = [[0, -1], [0.22, -0.64], [0.1, -0.64], [0.34, -0.34], [0.18, -0.34], [0.5, 0]];
+    const layers = [
+      { fill: "#102240", count: 22, min: 80, max: 140, seed: 1 },
+      { fill: "#08111f", count: 30, min: 48, max: 100, seed: 2 },
+    ];
+
+    for (const layer of layers) {
+      for (let i = 0; i < layer.count; i++) {
+        const cx = (i + 0.5 + (rand(i, 1, layer.seed) - 0.5) * 0.8) * (W / layer.count);
+        const h = layer.min + rand(i, 2, layer.seed) * (layer.max - layer.min);
+        const w = h * 0.46;
+        const points = [
+          ...half.map(([a, b]) => [cx + a * w, H + b * h]),
+          ...half.slice().reverse().map(([a, b]) => [cx - a * w, H + b * h]),
+        ];
+        svg.append(
+          svgEl("polygon", {
+            points: points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
+            fill: layer.fill,
+          })
+        );
+      }
+    }
+
+    // une petite maison avec la lumière allumée
+    const hx = W * 0.8;
+    svg.append(
+      svgEl("rect", { x: hx - 28, y: H - 36, width: 56, height: 36, fill: "#060d19" }),
+      svgEl("polygon", { points: `${hx - 34},${H - 36} ${hx},${H - 66} ${hx + 34},${H - 36}`, fill: "#060d19" }),
+      svgEl("rect", { x: hx - 7, y: H - 26, width: 14, height: 14, rx: 2, fill: "#ffcf6b", class: "window" })
+    );
+  }
+
   /* ---------- Démarrage ---------- */
 
   buildGrid();
   renderToday();
   renderProgress();
+  drawStars();
+  drawGarland();
+  drawForest();
+  window.addEventListener("resize", drawGarland);
   startSnow();
 })();
