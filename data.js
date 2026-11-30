@@ -158,18 +158,18 @@ window.CALENDAR = {
     },
     {
       day: 10,
-      title: "Le Cercle des poètes disparus",
-      year: 1989,
-      director: "Peter Weir",
+      title: "Vol au-dessus d’un nid de coucou",
+      year: 1975,
+      director: "Miloš Forman",
       genre: "Drame",
-      minutes: 128,
-      emoji: "📜",
-      hue: 35,
-      mood: "Inspirant",
+      minutes: 133,
+      emoji: "🐦",
+      hue: 165,
+      mood: "Rebelle & bouleversant",
       synopsis:
-        "Nouvelle-Angleterre, 1959. Dans un prestigieux collège aux règles très strictes, un nouveau professeur de lettres bouscule les habitudes en poussant ses élèves à penser par eux-mêmes et à « saisir le jour ».",
+        "Oregon, années 1960. Pour échapper à la prison, un petit délinquant se fait passer pour fou et se retrouve dans un hôpital psychiatrique, où il défie l’autorité de l’infirmière en chef et redonne de l’énergie aux autres patients.",
       why:
-        "Robin Williams dans l’un de ses plus beaux rôles, Oscar du meilleur scénario original, et un film qui a fait aimer la poésie à des générations de spectateurs. Garde un mouchoir à portée de main.",
+        "L’un des trois seuls films de l’histoire à avoir remporté les cinq Oscars majeurs (film, réalisateur, acteur, actrice, scénario). Jack Nicholson et Louise Fletcher y sont inoubliables, dans un film à la fois drôle, rebelle et bouleversant.",
     },
     {
       day: 11,
