@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Calendrier de l’avent du cinéma</title>
+    <meta
+      name="description"
+      content="24 films incontournables, un par jour jusqu’à Noël. Ouvre la case du jour !"
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0b1626" />
+    <meta property="og:title" content="Calendrier de l’avent du cinéma" />
+    <meta property="og:description" content="24 films incontournables, un par jour jusqu’à Noël." />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎬%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <header class="hero">
+      <p class="eyebrow">Calendrier de l’avent</p>
+      <h1>24 films <em>à ne pas rater</em></h1>
+      <p class="lead">
+        Un film par jour jusqu’à Noël. Ouvre la case du jour, installe-toi sous un plaid,
+        et laisse-toi surprendre.
+      </p>
+
+      <div class="today" id="today" role="status" aria-live="polite"></div>
+
+      <div class="progress" aria-live="polite">
+        <div class="progress-label">
+          <span>Films vus</span>
+          <strong id="seen-count">0 / 24</strong>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progress-bar">
+          <span id="progress-fill"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <ol class="grid" id="grid" aria-label="Les 24 cases du calendrier"></ol>
+    </main>
+
+    <footer class="foot">
+      <p id="dedication" hidden></p>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="film" aria-labelledby="film-title">
+      <div class="card">
+        <div class="card-hero" id="film-hero">
+          <span class="big-day" id="film-bigday" aria-hidden="true"></span>
+          <button class="close" id="film-close" type="button" aria-label="Fermer">×</button>
+          <p class="day-tag" id="film-day"></p>
+          <h2 id="film-title"></h2>
+          <p class="meta" id="film-meta"></p>
+          <p class="mood"><span id="film-emoji" aria-hidden="true"></span> <span id="film-mood"></span></p>
+        </div>
+        <div class="card-body">
+          <h3>L’histoire</h3>
+          <p id="film-synopsis"></p>
+          <h3>Pourquoi c’est incontournable</h3>
+          <p id="film-why"></p>
+          <div class="actions">
+            <a class="btn" id="film-watch" target="_blank" rel="noopener noreferrer">Où le regarder</a>
+            <a class="btn" id="film-trailer" target="_blank" rel="noopener noreferrer">Bande-annonce</a>
+            <button class="btn btn-seen" id="film-seen" type="button" aria-pressed="false">Je l’ai vu</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
